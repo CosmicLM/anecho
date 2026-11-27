@@ -3,44 +3,102 @@
 Week-by-week plan from **2026-08-10** to the capstone deadline of
 **2026-12-31**. Deliverables are a written paper and a working repo.
 
-## Re-plan — 2026-10-17 (this section overrides the dates below)
+## Re-plan — 2026-11-26 (this section overrides every date below)
 
-As of 2026-10-17 (end of W10) none of W1–W10 has shipped. The repo holds only
-`experiments/01_baseline_noise.py`, and the ZNE values in
-`experiments/quantum_benchmarks.csv` are placeholders, not results. The plan
-below compresses the never-cut weeks into the eight weeks left before the
-internal ship date. The week contents further down still describe *what* each
-step is and when it is done; only the calendar changes.
+As of 2026-11-26, no Anecho code has shipped since the 2026-10-17 re-plan.
+This plan starts again from zero with **one small task per day**. The week
+sections further down still explain *what* each step means; only this
+calendar counts.
 
-**Working mode:** I write all the code myself. AI assistance is limited to
-specs, explanations, and code review. Check the capstone's AI policy with the
-advisor before W-A starts; the paper is written by me regardless.
+**Ship: Saturday, Dec 26.** Dec 28–31 is buffer. Deadline: Dec 31.
+**Scope:** 5 circuits on FakeBrisbane, Mitiq as the reference, the FakeKy2oto
+blind test, and one real IBM hardware run. SPAM and the Rust kernel stay cut.
+**Pace:** Thanksgiving Thu Nov 26 – Sat Nov 28 are full days (≈ 4.5 h).
+**While MAT 97 runs (to Dec 11):** weekday tasks are **15–20 min**, and there is
+**no Anecho on MAT 97 assessment days (Wed Dec 2, Mon Dec 7, Fri Dec 11)**.
+After Dec 11, weekdays go back to ≈ 45 min. Saturdays ≈ 4.5 h, Sundays are rest,
+and Dec 24–25 are off.
+**Working mode:** I write all the code myself. AI helps only with specs,
+explanations and review. The paper is my own writing.
 
-| Week | Dates | Work | Original weeks |
+### Rules that keep this alive
+
+1. **Do today's task only.** Don't read ahead, and don't re-plan in the middle of a week.
+2. **Missed a day?** Don't double up. The missed task moves to the next Saturday.
+3. **Only 10 minutes?** Open the file and write one line. That counts.
+4. **Every working day ends with 2 lines in `docs/lab-notebook.md`:** what I
+   ran and the number I got. Those lines become the paper.
+5. **MAT 97 comes first on weekdays until Dec 11.** The Anecho slot is small on purpose.
+6. **Florinda is paused until Anecho ships** unless something actually breaks.
+
+### Week 1 · Nov 26 – Nov 29 · Thanksgiving sprint: first numbers + skeleton
+
+| Day | Time | Task | Done when |
 | --- | --- | --- | --- |
-| W-A | Oct 19–25 | Repo foundation; observables and shot-based `⟨O⟩ ± σ` | W1 + W2 |
-| W-B | Oct 26–Nov 1 | Walking skeleton (folding, extrapolation, `run()`); equal-budget harness | W3 + W4 |
-| W-C | Nov 2–8 | Mitiq validation; layer profiler | W5 + W6 |
-| W-D | Nov 9–15 | ⚠ **The experiment** — adaptive vs fixed ZNE at equal budget | W7 |
-| W-E | Nov 16–22 | Decision point (write the claim the data supports); statistics and headline table | W8 + W10 |
-| W-F | Nov 23–29 | Paper: introduction and related work (Thanksgiving, Nov 26) | W16 |
-| W-G | Nov 30–Dec 6 | Paper: methods and results | W15 |
-| W-H | Dec 7–13 | Paper: discussion, limitations, full-draft revision — **internal ship date** | W17 + W18 |
+| Thu Nov 26 | 4.5 h | (1) Run GHZ-3 on FakeBrisbane, ideal vs noisy. (2) Repo foundation: `anecho/circuits.py` with `ghz(n)`, `bell()` and one small random circuit, plus one `pytest` test. (3) Observables: `⟨Z…Z⟩` from counts, plus `σ` from shot count | GHZ-3 noisy `⟨ZZZ⟩ ± σ` next to the ideal value; test passes |
+| Fri Nov 27 | 4.5 h | (1) Run all 5 circuits ideal vs noisy. (2) Gate folding: `fold(circuit, λ)` for λ = 1, 3, 5 (G G† G). (3) Extrapolation: linear + Richardson fit back to λ = 0 | Lab-notebook table: 5 circuits × (ideal, noisy ± σ); λ = 3 has 3× the gates with the same ideal result; the fit recovers a known intercept |
+| Sat Nov 28 | 4.5 h | (1) `run(circuit, observable, scale_factors, shots)` end to end. (2) Mitiq ZNE on GHZ-3, compared with mine. (3) Create an IBM Quantum account, check the free QPU minutes, and **submit a hardware warm-up**: GHZ-3 at λ = 1, 3, few shots | Mitigated GHZ-3 value matches Mitiq within σ (or I've written down why not); job ID saved |
+| Sun Nov 29 | — | Rest | |
 
-Dec 14–31 stays buffer (W19–W21 below), not workspace.
+### Week 2 · Nov 30 – Dec 6 · Equal budget + profiler (MAT 97 week)
 
-**Cut**, per [What to cut](#what-to-cut-when-behind): W13 Rust kernel, W12
-hardware run, W11 SPAM. W9 FakeKyoto returns only if a week finishes early.
+| Day | Time | Task | Done when |
+| --- | --- | --- | --- |
+| Mon Nov 30 | 20 min | Equal-budget harness: write only the function that splits N total shots across scale factors | Function exists and runs once |
+| Tue Dec 1 | 20 min | One test for the harness | The test shows the shot totals add up to N exactly |
+| Wed Dec 2 | — | **MAT 97 Module 9 assessment: no Anecho** | |
+| Thu Dec 3 | 20 min | Fixed ZNE on GHZ-3 only, at budget N | One mitigated value ± σ at budget N |
+| Fri Dec 4 | 15 min | Look at the warm-up hardware job | Status and result (or queue state) in the lab notebook |
+| Sat Dec 5 | 4.5 h | (1) Fixed ZNE on all 5 circuits at budget N. (2) Check against Mitiq on all 5. (3) Layer profiler: split circuits into layers, estimate each layer's error from the backend's noise data, and profile all 5 | Table: 5 circuits × (noisy, fixed ZNE) ± σ; Mitiq agreement noted; deeper circuits show more error |
+| Sun Dec 6 | — | Rest | |
 
-**What changed about risk:** the thesis is now tested in mid-November, not
-September, which leaves about one week to pivot instead of seven. The fallback
-claim — *the profile predicts when ZNE helps and when it costs more than it
-returns* — is a complete thesis, so the W-E decision must be written down even
-if W-D goes badly.
+### Week 3 · Dec 7 – Dec 13 · ⚠ The experiment (MAT 97 ends)
 
-**Pace check:** W-A and W-B each pack two original weeks (~17–18 h). Writing
-every line myself is the slowest working mode, so if W-A is not done by Oct 25,
-re-plan that weekend rather than letting the slip carry forward.
+| Day | Time | Task | Done when |
+| --- | --- | --- | --- |
+| Mon Dec 7 | — | **MAT 97 Module 10 assessment: no Anecho** | |
+| Tue Dec 8 | 20 min | Selection rule **on paper only**: profile → which scale factors + which extrapolator | Rule written in the lab notebook *before* any results |
+| Wed Dec 9 | 20 min | Code the rule and freeze it | Function returns a choice for each of the 5 circuits |
+| Thu Dec 10 | 20 min | Smoke test: one circuit, one seed, both methods | Both numbers print |
+| Fri Dec 11 | — | **MAT 97 Module 11 assessment: no Anecho** | |
+| Sat Dec 12 | 4.5 h | (1) **THE EXPERIMENT:** selected vs fixed ZNE at equal budget, 5 circuits × ≥ 10 seeds. (2) Write the claim the data actually supports. (3) **Hardware run:** submit fixed vs selected ZNE for 2–3 circuits (whatever fits the QPU minutes) | Results table + one paragraph: "the data shows …" (the fallback claim counts); job IDs saved |
+| Sun Dec 13 | — | Rest | |
+
+### Week 4 · Dec 14 – Dec 20 · Harden + write (MAT 97 done: back to 45 min)
+
+| Day | Time | Task | Done when |
+| --- | --- | --- | --- |
+| Mon Dec 14 | 45 min | Statistics: mean error ± CI, paired comparison per circuit | Headline table with CIs |
+| Tue Dec 15 | 45 min | FakeKyoto blind test: run the frozen rule **unchanged** | FakeKyoto row added to the table |
+| Wed Dec 16 | 45 min | Figures: error per circuit, and fixed vs selected | 2 saved plots |
+| Thu Dec 17 | 45 min | Paper: methods as bullet points of what I built | Bullet list in `docs/paper/` |
+| Fri Dec 18 | 45 min | Collect the hardware results | Hardware row in the table, or a queue-failure note for the limitations section |
+| Sat Dec 19 | 4.5 h | Paper: results, methods (from the bullets) and introduction | Three sections drafted; every number comes from the table |
+| Sun Dec 20 | — | Rest | |
+
+### Week 5 · Dec 21 – Dec 27 · Finish + ship
+
+| Day | Time | Task | Done when |
+| --- | --- | --- | --- |
+| Mon Dec 21 | 45 min | Related work | Drafted |
+| Tue Dec 22 | 45 min | Discussion | Drafted |
+| Wed Dec 23 | 45 min | Limitations + future work (SPAM, Rust, CUDA, more hardware) | Drafted |
+| Thu Dec 24 – Fri Dec 25 | — | Christmas: off | |
+| Sat Dec 26 | 4.5 h | Abstract + README "how to reproduce" + full-draft revision + reproducibility check (fresh clone → run → same table) → **ship** | Paper + repo sent to the advisor |
+| Sun Dec 27 | — | Rest | |
+
+**Dec 28–31 is buffer:** for a slipped task or advisor feedback only.
+
+**If the experiment fails on Dec 12:** the fallback thesis — *the profile
+predicts when ZNE helps and when it costs more than it returns* — is a
+complete result. Write it down that day and keep going.
+
+**What to cut, in this order, if more than 2 tasks slip:** (1) FakeKyoto,
+(2) the hardware run (moves to future work). Never cut: shot accounting
+(Nov 26), equal budget (Nov 30 – Dec 1), the Mitiq check (Dec 5), the
+experiment (Dec 12), statistics (Dec 14).
+
+---
 
 ## How this plan is ordered
 
