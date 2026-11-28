@@ -1,5 +1,5 @@
 from qiskit import QuantumCircuit
-
+from qiskit_aer import AerProvider
 
 def ghz(n_qubits):
     qc = QuantumCircuit(n_qubits)
@@ -8,3 +8,5 @@ def ghz(n_qubits):
     qc.cx(0, 2)
     qc.measure_all()
     return qc
+
+provider = AerProvider()
