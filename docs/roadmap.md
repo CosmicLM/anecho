@@ -469,3 +469,55 @@ as future work in the paper:
 - The post-ZNE Ising solver and CUDA parallel tempering
 - Adaptive mid-circuit recompilation against live hardware
 - Multi-backend support beyond Qiskit (Pulser, Qadence)
+
+## v2 vision — what makes Anecho stand out (added 2026-11-29)
+
+This section changes **no dates**. The 2026-11-26 calendar still decides what I
+do each day. This is the direction *after* ship, plus two small things that
+fit inside tasks already on the calendar.
+
+**Identity:** Anecho is the whole stack (readout mitigation → layer profiling →
+twirling → ZNE → optimizer). The fixed version of that stack already exists
+(Qiskit Runtime resilience levels, Mitiq). What's new is **one cheap profile
+coordinating every stage under one QPU budget**, and a tool that is honest
+about its own error.
+
+**Research question:** does profile-driven coordination beat a fixed stack at
+equal QPU budget, on expectation values *and* on downstream solution quality?
+
+### Fits inside the current calendar (no new dates)
+
+| Idea | Where it goes | Done when |
+| --- | --- | --- |
+| **Honest error bars.** Bootstrap over shots (and later twirl variants + the extrapolation fit), not just shot-noise σ | Dec 14 statistics task | Every mitigated number in the results table has a bootstrap interval |
+| **Predict before running (small version).** From the profile alone, write down the expected error of selected ZNE for each circuit | Dec 8 "rule on paper" task | Predictions are in the lab notebook *before* Dec 12; paper reports predicted vs actual |
+
+### After ship — in this order
+
+1. **Mitigation planner.** Input: circuit, backend, QPU budget. Output: a plan
+   (which stages, which layers to twirl, scale factors, extrapolator, shot
+   split) **plus a predicted error and cost**, before any QPU time is spent.
+   Success = predicted error matches measured error across circuits.
+2. **Says when mitigation fails.** Flags results it can't trust, and cases
+   where mitigation costs more than it gains (deep or very noisy circuits).
+3. **Open benchmark + dataset.** Reproducible harness; publish circuits,
+   profiles, raw counts and mitigated results on fake backends *and* real IBM
+   devices, so others can test their methods on my data.
+4. **Downstream metric.** QAOA/MaxCut: approximation ratio per QPU second for
+   no mitigation vs fixed stack vs Anecho. The classical annealer is a
+   *baseline / brute-force check*, not the thing that solves the problem.
+5. **Noise drift.** Repeated hardware runs over hours or days: when does a
+   profile go stale, and when is re-profiling worth the cost?
+6. **Upstream.** Make the planner plug into Mitiq's executor interface; offer
+   it to Mitiq as a feature or example. Check whether Unitary Foundation
+   microgrants are open.
+7. **Rust/CUDA where it's measured to help**: profiler sweeps, the annealer,
+   readout correction at larger qubit counts. Engineering polish, not the claim.
+
+### Claims I won't make
+
+- "Absolute zero error" or "pristine landscape". Instead: *less biased at
+  depth p, with this uncertainty*.
+- That speed from Rust/CUDA improves the quantum result. QPU time and shot
+  count are the bottleneck.
+- Hardware results I don't have.
