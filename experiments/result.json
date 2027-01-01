@@ -1,0 +1,94 @@
+{
+  "backend_name": "aer_simulator",
+  "backend_version": "0.18.4",
+  "date": "2026-11-28T00:38:49.257354",
+  "header": null,
+  "job_id": "f4435f7f-37fc-4365-a341-b1159424d9f5",
+  "status": "COMPLETED",
+  "success": true,
+  "results": [
+    {
+      "shots": 1024,
+      "success": true,
+      "data": {
+        "counts": {
+          "0x7": 545,
+          "0x0": 479
+        }
+      },
+      "meas_level": 2,
+      "header": {
+        "creg_sizes": [
+          [
+            "meas",
+            3
+          ]
+        ],
+        "global_phase": 0.0,
+        "memory_slots": 3,
+        "n_qubits": 3,
+        "name": "circuit-46",
+        "qreg_sizes": [
+          [
+            "q",
+            3
+          ]
+        ],
+        "metadata": {}
+      },
+      "status": "DONE",
+      "seed_simulator": 1661784745,
+      "metadata": {
+        "time_taken": 0.016484795,
+        "num_bind_params": 1,
+        "parallel_state_update": 8,
+        "parallel_shots": 1,
+        "required_memory_mb": 0,
+        "input_qubit_map": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "method": "stabilizer",
+        "device": "CPU",
+        "num_qubits": 3,
+        "sample_measure_time": 0.000378171,
+        "active_input_qubits": [
+          0,
+          1,
+          2
+        ],
+        "num_clbits": 3,
+        "remapped_qubits": false,
+        "runtime_parameter_bind": false,
+        "max_memory_mb": 15769,
+        "noise": "ideal",
+        "measure_sampling": true,
+        "batched_shots_optimization": false,
+        "fusion": {
+          "enabled": false
+        }
+      },
+      "time_taken": 0.016484795
+    }
+  ],
+  "qobj_id": "",
+  "metadata": {
+    "time_taken_parameter_binding": 1.045e-05,
+    "time_taken_execute": 0.016513773,
+    "omp_enabled": true,
+    "max_gpu_memory_mb": 0,
+    "max_memory_mb": 15769,
+    "parallel_experiments": 1
+  },
+  "time_taken": 0.01712799072265625
+}
